@@ -10,11 +10,13 @@
     "lint": "eslint src/"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "bcrypt": "^6.0.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
-    "jest": "^30.0.0",
-    "eslint": "^9.27.0"
+    "eslint": "^9.27.0",
+    "jest": "^30.0.0"
   },
   "engines": {
     "node": ">=22.0.0"
