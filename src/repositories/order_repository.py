@@ -68,8 +68,8 @@ class order_repository:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        query = f"SELECT * FROM orders WHERE customer_email LIKE '%{customer_input}%'"
-        cursor.execute(query)
+        query = "SELECT * FROM orders WHERE customer_email LIKE ?"
+        cursor.execute(query, (f"%{customer_input}%",))
 
         results = cursor.fetchall()
         conn.close()
