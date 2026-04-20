@@ -19,9 +19,9 @@ def test_fetch_paginated_results_does_not_leak_default_filters_between_calls():
 
 def test_fetch_paginated_results_does_not_mutate_caller_filters():
     """Caller-provided filters should remain unchanged after invocation."""
-    caller_filters = [{"category": "books"}]
+    caller_filters = [{"order_status": "pending"}]
 
     result = fetch_paginated_results(page=1, page_size=5, filters=caller_filters)
 
-    assert caller_filters == [{"category": "books"}]
-    assert result["query"]["filters"] == [{"category": "books"}, {"active": True}]
+    assert caller_filters == [{"order_status": "pending"}]
+    assert result["query"]["filters"] == [{"order_status": "pending"}, {"active": True}]
