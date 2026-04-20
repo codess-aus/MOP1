@@ -15,6 +15,7 @@ def test_fetch_paginated_results_does_not_leak_default_filters_between_calls():
 
     assert first["query"]["filters"] == [{"active": True}]
     assert second["query"]["filters"] == [{"active": True}]
+    assert first["query"]["filters"] is not second["query"]["filters"]
 
 
 def test_fetch_paginated_results_does_not_mutate_caller_filters():
@@ -25,3 +26,15 @@ def test_fetch_paginated_results_does_not_mutate_caller_filters():
 
     assert caller_filters == [{"order_status": "pending"}]
     assert result["query"]["filters"] == [{"order_status": "pending"}, {"active": True}]
+
+
+def test_fetch_paginated_results_repeated_calls_keep_caller_filters_stable():
+    """Reusing a caller list across calls should not accumulate active filters."""
+    caller_filters = [{"category": "widgets"}]
+
+    first = fetch_paginated_results(page=1, page_size=2, filters=caller_filters)
+    second = fetch_paginated_results(page=2, page_size=2, filters=caller_filters)
+
+    assert caller_filters == [{"category": "widgets"}]
+    assert first["query"]["filters"] == [{"category": "widgets"}, {"active": True}]
+    assert second["query"]["filters"] == [{"category": "widgets"}, {"active": True}]
